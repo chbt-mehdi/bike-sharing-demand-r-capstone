@@ -23,7 +23,7 @@
       for (city_name in city_names){
         url_get='https://api.openweathermap.org/data/2.5/forecast'
         # Replace the OpenWeatherAPI api_key with your own
-        api_key <- "7a9a68c4f42fc4b37da7c4ac30dc9bec"
+        api_key <- Sys.getenv("OWM_API_KEY")  # set your own OpenWeatherMap key in the OWM_API_KEY environment variable
         forecast_query <- list(q = city_name, appid = api_key, units="metric")
         response <- GET(url_get, query=forecast_query)
         json_list <-content(response, as="parsed")
